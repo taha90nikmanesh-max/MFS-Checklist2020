@@ -529,12 +529,42 @@ function saveWeather(){
 document.getElementById("saveWeather").addEventListener("click",saveWeather);
 document.getElementById("clearWeather").addEventListener("click",()=>{["weatherFrom","weatherTo","weatherWind","weatherVisibility","weatherClouds","weatherTemp","weatherNotes"].forEach(id=>document.getElementById(id).value="");localStorage.removeItem(weatherKey);document.getElementById("weatherSaved").textContent="Briefing cleared."});
 const savedWeather=readJson(weatherKey,{});Object.entries(savedWeather).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value});
-function fullBackupData(){const data={format:"FlightDeckBackup",version:2,createdAt:new Date().toISOString(),storage:{}};["fd-msfs-checks","msfs-flight-history-v1",preferenceKey,favoriteKey,weatherKey].forEach(k=>{const v=localStorage.getItem(k);if(v!==null)data.storage[k]=v});return data}
+function fullBackupData(){
+ const storage={};
+ ["fd-msfs-checks",flightStoreKey,"msfs-flight-history-v1",preferenceKey,favoriteKey,weatherKey].forEach(k=>{const value=localStorage.getItem(k);if(value!==null)storage[k]=value});
+ return {format:"FlightDeckBackup",version:3,createdAt:new Date().toISOString(),storage};
+}
 document.getElementById("fullBackup").addEventListener("click",()=>downloadTextFile("flight-deck-full-backup.json",JSON.stringify(fullBackupData(),null,2),"application/json"));
+function validateBackupStorage(storage){
+ if(!storage||typeof storage!=="object"||Array.isArray(storage))throw new Error("Invalid backup storage object");
+ const allowed=new Set(["fd-msfs-checks",flightStoreKey,"msfs-flight-history-v1",preferenceKey,favoriteKey,weatherKey]);
+ const parsed={};
+ for(const [key,raw] of Object.entries(storage)){
+  if(!allowed.has(key))throw new Error("Unknown backup key: "+key);
+  if(typeof raw!=="string")throw new Error("Backup value must be a JSON string: "+key);
+  let value;try{value=JSON.parse(raw)}catch(error){throw new Error("Invalid JSON value for "+key)}
+  if(key==="fd-msfs-checks"&&(value===null||typeof value!=="object"||Array.isArray(value)))throw new Error("Checklist progress must be an object");
+  if((key===flightStoreKey||key==="msfs-flight-history-v1")&&!Array.isArray(value))throw new Error("Flight history must be an array");
+  if(key===favoriteKey&&(!Array.isArray(value)||value.some(x=>!Number.isInteger(x))))throw new Error("Favorites must be an array of aircraft indexes");
+  if((key===preferenceKey||key===weatherKey)&&(value===null||typeof value!=="object"||Array.isArray(value)))throw new Error("Settings and weather data must be objects");
+  parsed[key]=raw;
+ }
+ return parsed;
+}
 document.getElementById("restoreFile").addEventListener("change",async e=>{
  const file=e.target.files?.[0];if(!file)return;
- try{const data=JSON.parse(await file.text());if(data.format!=="FlightDeckBackup"||!data.storage||typeof data.storage!=="object")throw new Error("Invalid backup format");if(!confirm("Restore this backup? Current checklist and flight records in the included categories will be replaced."))return;
-  ["fd-msfs-checks","msfs-flight-history-v1",preferenceKey,favoriteKey,weatherKey].forEach(k=>{if(Object.prototype.hasOwnProperty.call(data.storage,k))localStorage.setItem(k,data.storage[k]);else localStorage.removeItem(k)});
+ try{
+  const data=JSON.parse(await file.text());
+  if(data.format!=="FlightDeckBackup"||![2,3].includes(data.version))throw new Error("Unsupported backup format or version");
+  const validated=validateBackupStorage(data.storage);
+  if(data.version===2&&Object.prototype.hasOwnProperty.call(validated,"msfs-flight-history-v1")&&!Object.prototype.hasOwnProperty.call(validated,flightStoreKey))validated[flightStoreKey]=validated["msfs-flight-history-v1"];
+  const keys=Object.keys(validated);
+  if(!keys.length)throw new Error("The backup contains no restorable data");
+  const omitted=["fd-msfs-checks",flightStoreKey,preferenceKey,favoriteKey,weatherKey].filter(key=>!Object.prototype.hasOwnProperty.call(validated,key));
+  const warning=omitted.length?"\nThese categories are not present and will be left unchanged: "+omitted.join(", "):"";
+  if(!confirm("Restore "+keys.length+" validated categories? A safety backup of this device will be created first."+warning))return;
+  localStorage.setItem("fd-msfs-pre-restore-backup-v1",JSON.stringify(fullBackupData()));
+  Object.entries(validated).forEach(([key,value])=>{if(key!=="msfs-flight-history-v1")localStorage.setItem(key,value)});
   document.getElementById("backupStatus").textContent="Backup restored. Reloading the app…";location.reload();
  }catch(err){document.getElementById("backupStatus").textContent="Could not restore this file: "+err.message;}finally{e.target.value=""}
 });
