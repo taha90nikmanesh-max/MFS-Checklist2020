@@ -1,9 +1,10 @@
-const CACHE = "flight-deck-msfs-v51";
+const CACHE = "flight-deck-msfs-v52";
 const FILES = [
   "./",
   "./index.html",
   "./style.css",
   "./script.js",
+  "./i18n.js",
   "./hangar-checklists.js",
   "./progress-migration.js",
   "./sw.js",
