@@ -35,7 +35,7 @@ for (const [aircraftIndex, aircraft] of Object.entries(data)) {
         if (typeof item.verified !== "boolean") errors.push("Missing boolean verified flag: " + location);
         if (typeof item.verificationRequired !== "boolean") errors.push("Missing boolean verificationRequired flag: " + location);
         if ([1, 3, 7, 8, 11, 19].includes(Number(aircraftIndex)) &&
-            /\\d/.test([item.label, item.action, item.info].join(" ")) &&
+            /\d/.test([item.label, item.action, item.info].join(" ")) &&
             item.verified !== false) {
           errors.push("Numeric simulator value must remain unverified: " + location);
         }
@@ -44,7 +44,7 @@ for (const [aircraftIndex, aircraft] of Object.entries(data)) {
   }
 }
 if (errors.length) {
-  console.error(errors.join("\\n"));
+  console.error(errors.join("\n"));
   process.exitCode = 1;
 } else {
   console.log("Checklist validation passed: " + ids.size + " unique items across " + Object.keys(data).length + " aircraft datasets.");
