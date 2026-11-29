@@ -8,8 +8,15 @@ on:
       - "style.css"
       - "script.js"
       - "hangar-checklists.js"
+      - "progress-migration.js"
+      - "manifest.webmanifest"
+      - "icon.svg"
+      - "sw.js"
       - "main.js"
       - "package.json"
+      - "scripts/**"
+      - "schemas/**"
+      - "tests/**"
       - ".github/workflows/windows-app.yml"
 permissions:
   contents: read
@@ -25,6 +32,10 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Validate checklist data and migration
+        run: |
+          npm run validate:data
+          npm run test:migration
       - name: Build Windows installer
         run: npm run dist
       - name: Upload installer
