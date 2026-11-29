@@ -79,6 +79,22 @@
     "No source available":"منبعی در دسترس نیست"
   };
 
+  Object.assign(extra, {
+    "MSFS 2020 · Flight Deck Checklists":"چک‌لیست‌های فلایت دک · MSFS 2020",
+    "UTC · ZULU":"UTC · زولو","FLIGHT PHASES":"مراحل پرواز","COMPLETE":"تکمیل",
+    "0 ITEMS":"۰ آیتم","Loading…":"در حال بارگذاری…",
+    "SIMULATOR REFERENCE ONLY. This is not approved real-world aircraft operating data. Cockpit modeling varies by aircraft and simulator version. Always cross-check with the in-game checklist and aircraft documentation.":"فقط مرجع برای شبیه‌ساز است. این اطلاعات برای بهره‌برداری واقعی از هواپیما تأییدشده نیست. مدل کابین ممکن است با نسخه هواپیما و شبیه‌ساز متفاوت باشد. همیشه با چک‌لیست داخل شبیه‌ساز و مستندات هواپیما تطبیق دهید.",
+    "Encyclopedia.":"دانشنامه.","Flight":"پرواز","Logbook.":"دفتر ثبت پرواز.",
+    "M04":"M04","Flight route":"مسیر پرواز","FLIGHT RANK":"رتبه پروازی",
+    "0 h 00 min":"۰ ساعت و ۰۰ دقیقه","FLEET COMPARISON":"مقایسه ناوگان",
+    "Compare.":"مقایسه.","App":"برنامه","Settings.":"تنظیمات.",
+    "Dashboard.":"داشبورد.","My":"من","Fleet.":"ناوگان.",
+    "Aircraft":"هواپیما","Directory.":"فهرست.","Pilot":"خلبانی","Knowledge.":"دانش.",
+    "Weather":"هواشناسی","Briefing.":"گزارش.","Backup":"پشتیبان","& Restore.":"و بازیابی.",
+    "Choose backup file":"انتخاب فایل پشتیبان","Download full backup (JSON)":"دانلود پشتیبان کامل (JSON)",
+    "Checklist item":"آیتم چک‌لیست","What does this item do?":"این آیتم چه کاری انجام می‌دهد؟",
+    "License":"مجوز","HANGAR01":"HANGAR01"
+  });
   const map = Object.assign({}, extra, window.FDTranslationMap || {});
   const reverse = Object.fromEntries(Object.entries(map).map(([en,fa]) => [fa,en]));
   const originals = new WeakMap();
