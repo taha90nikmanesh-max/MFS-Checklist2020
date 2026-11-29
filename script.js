@@ -1,6 +1,3 @@
-import { parseCsvRow, greatCircleKm, formatFlightTime, localDateTimeValue, estimateFlightHours as estimateFlightHoursUtil } from "./modules/flight-utils.js";
-import { initFlightSystems } from "./modules/flight-systems.js";
-
 function parseCsvRow(line) {
  const out=[]; let value="", quoted=false;
  for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(quoted&&line[i+1]==='"'){value+='"';i++;}else quoted=!quoted;}else if(ch===","&&!quoted){out.push(value);value="";}else value+=ch;}out.push(value);return out;
