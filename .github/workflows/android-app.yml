@@ -12,6 +12,8 @@ on:
       - 'hangar-checklists.js'
       - 'progress-migration.js'
       - 'scripts/**'
+      - 'modules/**'
+      - 'data/**'
       - 'schemas/**'
       - 'tests/**'
       - 'icon.svg'
