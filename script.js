@@ -173,7 +173,8 @@ Object.assign(fa,{
 const select=document.querySelector("#aircraft"),search=document.querySelector("#search"),phaseHost=document.querySelector("#phases");let isFa=false;
 aircraft.forEach((a,i)=>{const o=document.createElement("option");o.value=i;o.textContent=a[0];select.append(o)});
 let current=0,checks={};try{checks=JSON.parse(localStorage.getItem("fd-msfs-checks")||"{}")}catch(e){checks={}}
-function key(i,p,j){return i+"-"+p+"-"+j}
+if(window.FDProgressMigration&&window.hangarChecklistData){const migration=window.FDProgressMigration.migrateProgress(checks,window.hangarChecklistData);checks=migration.progress;if(migration.changed)localStorage.setItem("fd-msfs-checks",JSON.stringify(checks));}
+function key(i,p,j){return window.FDProgressMigration?window.FDProgressMigration.keyFor(i,p,j,window.hangarChecklistData):i+"-"+p+"-"+j}
 const a320BeforeStart=[
 ["Battery 1 & 2","Overhead · ELEC panel","Switch both batteries ON and confirm the electrical indications in the simulator."],
 ["External power","Overhead · EXT PWR","If external power is available, connect it and verify the AVAIL indication."],
