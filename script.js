@@ -1,5 +1,27 @@
 import { parseCsvRow, greatCircleKm, formatFlightTime, localDateTimeValue, estimateFlightHours as estimateFlightHoursUtil } from "./modules/flight-utils.js";
 import { initFlightSystems } from "./modules/flight-systems.js";
+
+function parseCsvRow(line) {
+ const out=[]; let value="", quoted=false;
+ for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(quoted&&line[i+1]==='"'){value+='"';i++;}else quoted=!quoted;}else if(ch===","&&!quoted){out.push(value);value="";}else value+=ch;}out.push(value);return out;
+}
+function greatCircleKm(a,b){const rad=v=>v*Math.PI/180,dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon),h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 6371.0088*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));}
+function formatFlightTime(hours){const mins=Math.max(0,Math.round(Number(hours||0)*60));return Math.floor(mins/60)+" h "+String(mins%60).padStart(2,"0")+" min";}
+function localDateTimeValue(date=new Date()){const pad=v=>String(v).padStart(2,"0");return date.getFullYear()+"-"+pad(date.getMonth()+1)+"-"+pad(date.getDate())+"T"+pad(date.getHours())+":"+pad(date.getMinutes());}
+function estimateFlightHoursUtil(km,aircraftName,aircraftList,cruiseSpeedsKmh){const index=aircraftList.findIndex(a=>a[0]===aircraftName),speed=cruiseSpeedsKmh[index>=0?index:0]||800;return Number(km)*1.08/speed;}
+function initFlightSystems(){
+ const host=document.querySelector("#settingsPage .settings-panel");
+ if(host&&!document.querySelector("#flightModeSetting")){
+  const row=document.createElement("div");row.className="setting-row";row.id="flightModeSetting";
+  const copy=document.createElement("div");const strong=document.createElement("strong");strong.textContent="Flight mode";const small=document.createElement("small");small.textContent="Normal, training or emergency reference mode";copy.append(strong,small);
+  const select=document.createElement("select");select.id="flightModeSelect";
+  [["normal","Normal"],["training","Training"],["emergency","Emergency"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;select.append(o);});
+  select.value=localStorage.getItem("fd-flight-mode-v1")||"normal";
+  select.addEventListener("change",()=>{localStorage.setItem("fd-flight-mode-v1",select.value);let panel=document.querySelector("#flightSystemsPanel");if(panel)panel.remove();if(select.value!=="normal"){panel=document.createElement("section");panel.id="flightSystemsPanel";panel.className="feature-panel";const h=document.createElement("h3");h.textContent=select.value==="emergency"?"Emergency reference framework":"Training reference";const p=document.createElement("p");p.textContent="برای اطلاعات اختصاصی هر هواپیما، چک‌لیست داخل شبیه‌ساز را بررسی کن.";panel.append(h,p);host.append(panel);}});
+  row.append(copy,select);host.append(row);
+ }
+ window.FDSimConnect={state:"unavailable",reason:"No native SimConnect bridge is exposed by the web runtime.",connect(){return Promise.reject(new Error("SimConnect bridge unavailable"));},disconnect(){this.state="unavailable";}};
+}
 const aircraft=[
 ["Airbus A320neo","Airliner · Fly-by-wire · FlyByWire A32NX","HANGAR01 Full checklist for the FlyByWire A32NX add-on. This is now the primary A320neo checklist in Flight Deck; it is not the default Asobo aircraft variant."],
 ["Aviat Pitts Special S2S","Aerobatic · Piston","Conventional stick-and-rudder cockpit; no airline FMC."],
@@ -289,15 +311,9 @@ function updatePilotLevel(hours){const levels=[{hours:0,name:"دانشجوی پ�
 function drawFlightRatings(history,totalHours){
 const stars=totalHours>=500?5:totalHours>=100?4:totalHours>=50?3:totalHours>=10?2:totalHours>0?1:0;
 document.querySelector("#ratingStars").textContent="★".repeat(stars)+"☆".repeat(5-stars);
-document.querySelector("#ratingLabel").textContent=stars===5?"استاد شبیه‌ساز":stars===4?"باتجربه":stars===3?"پیشرفته":stars===2?"در حال پیشرفت":stars===1?"تازه‌کار":"شروع مسیر";
-const badges=[
-{label:"اولین پرواز",ok:history.length>=1,detail:"ثبت حداقل یک پرواز"},
-{label:"اپراتور منظم",ok:history.length>=5,detail:"ثبت ۵ پرواز"},
-{label:"ناوگان متنوع",ok:new Set(history.map(f=>f.aircraft)).size>=5,detail:"پرواز با ۵ نوع هواپیما"},
-{label:"پرواز دوربرد",ok:history.some(f=>Number(f.km)>=3000),detail:"ثبت مسیر بیش از ۳۰۰۰ کیلومتر"},
-{label:"پرواز جت",ok:history.some(f=>/A320|747|Citation|CJ4/i.test(f.aircraft||"")),detail:"ثبت پرواز با جت"}
-];
-const host=document.querySelector("#ratingBadges");host.innerHTML="";
+document.querySelector("#ratingLabel").textContent=stars===5?"استاد شبیه‌ساز":stars===4?"باتجربه":stars===3?"پlet offlineAirports = {"IKA":[35.4161,51.1522,"Tehran Imam Khomeini"],"OIIE":[35.4161,51.1522,"Tehran Imam Khomeini"],"OIII":[35.6892,51.3134,"Tehran Mehrabad"],"THR":[35.6892,51.3134,"Tehran Mehrabad"],"MHD":[36.2352,59.6409,"Mashhad"],"OIMM":[36.2352,59.6409,"Mashhad"],"SYZ":[29.5392,52.5898,"Shiraz"],"OISS":[29.5392,52.5898,"Shiraz"],"TBZ":[38.1339,46.235,"Tabriz"],"OITT":[38.1339,46.235,"Tabriz"],"IFN":[32.7508,51.8613,"Isfahan"],"OIFM":[32.7508,51.8613,"Isfahan"],"AWZ":[31.3374,48.7619,"Ahvaz"],"OIAW":[31.3374,48.7619,"Ahvaz"],"BND":[27.2183,56.3778,"Bandar Abbas"],"OIKB":[27.2183,56.3778,"Bandar Abbas"],"KIH":[26.5262,53.9802,"Kish"],"OIBK":[26.5262,53.9802,"Kish"],"BUZ":[28.9448,50.8346,"Bushehr"],"OIBB":[28.9448,50.8346,"Bushehr"],"ZAH":[29.4757,60.9062,"Zahedan"],"OIZH":[29.4757,60.9062,"Zahedan"],"RAS":[37.3253,49.6058,"Rasht"],"OIGG":[37.3253,49.6058,"Rasht"],"SRY":[36.6442,53.1888,"Sari"],"OINZ":[36.6442,53.1888,"Sari"],"KER":[30.2744,56.9511,"Kerman"],"OIKK":[30.2744,56.9511,"Kerman"],"DXB":[25.2532,55.3657,"Dubai"],"OMDB":[25.2532,55.3657,"Dubai"],"DOH":[25.2731,51.6081,"Doha"],"OTHH":[25.2731,51.6081,"Doha"],"AUH":[24.433,54.6511,"Abu Dhabi"],"OMAA":[24.433,54.6511,"Abu Dhabi"],"IST":[41.2753,28.7519,"Istanbul"],"LTFM":[41.2753,28.7519,"Istanbul"],"SAW":[40.8986,29.3092,"Istanbul Sabiha"],"LTFJ":[40.8986,29.3092,"Istanbul Sabiha"],"LHR":[51.47,-0.4543,"London Heathrow"],"EGLL":[51.47,-0.4543,"London Heathrow"],"CDG":[49.0097,2.5479,"Paris CDG"],"LFPG":[49.0097,2.5479,"Paris CDG"],"FRA":[50.0379,8.5622,"Frankfurt"],"EDDF":[50.0379,8.5622,"Frankfurt"],"JFK":[40.6413,-73.7781,"New York JFK"],"KJFK":[40.6413,-73.7781,"New York JFK"],"LAX":[33.9416,-118.4085,"Los Angeles"],"KLAX":[33.9416,-118.4085,"Los Angeles"],"AMS":[52.3105,4.7683,"Amsterdam"],"EHAM":[52.3105,4.7683,"Amsterdam"],"HND":[35.5494,139.7798,"Tokyo Haneda"],"RJTT":[35.5494,139.7798,"Tokyo Haneda"]};
+const offlineAirportDatasetPromise = Promise.resolve();
+ngBadges");host.innerHTML="";
 badges.forEach(b=>{const item=document.createElement("div");item.className="rating-badge"+(b.ok?" earned":"");const mark=document.createElement("strong");mark.textContent=b.ok?"✓":"·";const label=document.createElement("b");label.textContent=b.label;const detail=document.createElement("small");detail.textContent=b.detail;item.append(mark,label,detail);host.append(item)});
 }
 function updateUtcClock(){const now=new Date();document.querySelector("#utcClock").textContent=now.toISOString().slice(11,19);document.querySelector("#utcDate").textContent=now.toISOString().slice(0,10)+" UTC"}
