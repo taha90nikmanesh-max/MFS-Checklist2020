@@ -1,4 +1,5 @@
 import { parseCsvRow, greatCircleKm, formatFlightTime, localDateTimeValue, estimateFlightHours as estimateFlightHoursUtil } from "./modules/flight-utils.js";
+import { initFlightSystems } from "./modules/flight-systems.js";
 const aircraft=[
 ["Airbus A320neo","Airliner · Fly-by-wire · FlyByWire A32NX","HANGAR01 Full checklist for the FlyByWire A32NX add-on. This is now the primary A320neo checklist in Flight Deck; it is not the default Asobo aircraft variant."],
 ["Aviat Pitts Special S2S","Aerobatic · Piston","Conventional stick-and-rudder cockpit; no airline FMC."],
@@ -600,3 +601,5 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelect
 ["dashboardNav","fleetNav","aircraftLogNav","airportNav","examNav","weatherNav","backupNav"].forEach(id=>{const map={dashboardNav:"dashboard",fleetNav:"fleet",aircraftLogNav:"aircraftLog",airportNav:"airport",examNav:"exam",weatherNav:"weather",backupNav:"backup"};document.getElementById(id).addEventListener("click",()=>showPage(map[id]))});
 document.getElementById("notificationsButton").title="Show local app summary";
 renderDashboard();
+
+initFlightSystems();
