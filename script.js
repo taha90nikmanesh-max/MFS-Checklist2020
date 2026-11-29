@@ -170,6 +170,7 @@ Object.assign(fa,{
 "After engine bleed supply is available, set APU BLEED OFF.":"پس از در دسترس قرار گرفتن هوای بلید موتورها، APU BLEED را خاموش کن.",
 "When the aircraft is supplied by its engine generators, switch APU MASTER OFF if no longer needed.":"وقتی ژنراتورهای موتورها برق هواپیما را تأمین می‌کنند و دیگر به APU نیاز نیست، APU MASTER را خاموش کن."
 });
+window.FDTranslationMap=fa;
 const select=document.querySelector("#aircraft"),search=document.querySelector("#search"),phaseHost=document.querySelector("#phases"),unverifiedOnly=document.querySelector("#unverifiedOnly");let isFa=false;
 aircraft.forEach((a,i)=>{const o=document.createElement("option");o.value=i;o.textContent=a[0];select.append(o)});
 let current=0,checks={};try{checks=JSON.parse(localStorage.getItem("fd-msfs-checks")||"{}")}catch(e){checks={}}
