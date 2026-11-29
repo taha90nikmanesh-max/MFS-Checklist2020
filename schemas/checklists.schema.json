@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/flight-deck/checklists.schema.json",
+  "title": "Flight Deck checklist data",
+  "type": "object",
+  "patternProperties": {
+    "^[0-9]+$": {
+      "type": "object",
+      "required": ["id", "phases"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "source": { "type": "string" },
+        "model": { "type": "string" },
+        "phases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "groups"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "groups": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["items"],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "label", "action", "info", "verified", "verificationRequired"],
+                        "properties": {
+                          "id": { "type": "string", "minLength": 1 },
+                          "label": { "type": "string", "minLength": 1 },
+                          "action": { "type": "string", "minLength": 1 },
+                          "info": { "type": "string", "minLength": 1 },
+                          "verified": { "type": "boolean" },
+                          "verificationRequired": { "type": "boolean" },
+                          "autoInfo": { "type": "boolean" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
