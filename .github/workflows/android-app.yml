@@ -40,6 +40,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Validate checklist data and migration
+        run: |
+          npm run validate:data
+          npm run test:migration
+
       - name: Prepare web assets
         run: |
           mkdir -p www
