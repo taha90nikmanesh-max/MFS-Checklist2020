@@ -4,6 +4,8 @@ const FILES = [
   "./index.html",
   "./style.css",
   "./script.js",
+  "./modules/flight-utils.js",
+  "./modules/storage.js",
   "./i18n.js",
   "./hangar-checklists.js",
   "./progress-migration.js",
