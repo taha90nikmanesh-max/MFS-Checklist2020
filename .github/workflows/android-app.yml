@@ -20,6 +20,24 @@ on:
       - 'capacitor.config.json'
       - '.github/workflows/android-app.yml'
 
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'style.css'
+      - 'script.js'
+      - 'hangar-checklists.js'
+      - 'progress-migration.js'
+      - 'scripts/**'
+      - 'schemas/**'
+      - 'tests/**'
+      - 'icon.svg'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'package.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/android-app.yml'
+
 permissions:
   contents: read
 
