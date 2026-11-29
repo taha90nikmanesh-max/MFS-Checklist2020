@@ -18,6 +18,23 @@ on:
       - "schemas/**"
       - "tests/**"
       - ".github/workflows/windows-app.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "style.css"
+      - "script.js"
+      - "hangar-checklists.js"
+      - "progress-migration.js"
+      - "manifest.webmanifest"
+      - "icon.svg"
+      - "sw.js"
+      - "main.js"
+      - "package.json"
+      - "scripts/**"
+      - "schemas/**"
+      - "tests/**"
+      - ".github/workflows/windows-app.yml"
 permissions:
   contents: read
 jobs:
