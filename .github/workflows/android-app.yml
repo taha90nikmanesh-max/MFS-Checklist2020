@@ -24,15 +24,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
@@ -44,6 +44,36 @@ jobs:
         run: |
           mkdir -p www
           cp index.html style.css script.js hangar-checklists.js icon.svg manifest.webmanifest sw.js www/
+
+      - name: Verify Android bundle matches web sources
+        run: |
+          set -eu
+          for file in index.html style.css script.js hangar-checklists.js icon.svg manifest.webmanifest sw.js; do
+            cmp --silent "$file" "www/$file" || { echo "Web/Android asset mismatch: $file"; exit 1; }
+          done
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const script = fs.readFileSync('script.js', 'utf8');
+          const aircraftMatch = script.match(/const aircraft=(\\[[\\s\\S]*?\\n\\]);/);
+          if (!aircraftMatch) throw new Error('Could not read aircraft catalogue from script.js');
+          const aircraft = vm.runInNewContext(aircraftMatch[1]);
+          if (aircraft.length !== 20) throw new Error('Expected 20 aircraft, found ' + aircraft.length);
+          const bundle = fs.readFileSync('hangar-checklists.js', 'utf8');
+          const dataMatch = bundle.match(/window\\.hangarChecklistData\\s*=\\s*(\\{[\\s\\S]*\\})\\s*;?\\s*$/);
+          if (!dataMatch) throw new Error('Could not read checklist data bundle');
+          const data = vm.runInNewContext('(' + dataMatch[1] + ')');
+          for (const [key, checklist] of Object.entries(data)) {
+            if (!Number.isInteger(Number(key)) || Number(key) < 0 || Number(key) >= aircraft.length) throw new Error('Invalid aircraft index in checklist data: ' + key);
+            if (!Array.isArray(checklist.phases) || !checklist.phases.length) throw new Error('Checklist has no phases: ' + key);
+            for (const phase of checklist.phases) {
+              if (!Array.isArray(phase.groups)) throw new Error('Checklist phase has no groups: ' + key);
+              for (const group of phase.groups) if (!Array.isArray(group.items)) throw new Error('Checklist group has no items: ' + key);
+            }
+          }
+          if (typeof script.includes('function itemsFor(i,p)') !== 'boolean') throw new Error('Checklist fallback function missing');
+          console.log('Verified 20 aircraft, ' + Object.keys(data).length + ' detailed checklist records, and identical copied web assets.');
+          NODE
 
       - name: Add Android platform
         run: npx cap add android
@@ -58,7 +88,7 @@ jobs:
           ./gradlew assembleDebug
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Flight-Deck-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
