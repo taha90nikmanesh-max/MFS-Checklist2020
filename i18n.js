@@ -103,7 +103,7 @@
   }
 
   function translateAttributes(root, toFa) {
-    const nodes = [root, ...root.querySelectorAll?.("*") || []];
+    const nodes = [root, ...(root.querySelectorAll?.("*") || [])];
     for (const el of nodes) {
       if (!el || !el.attributes) continue;
       for (const attr of ["placeholder","title","aria-label"]) {
