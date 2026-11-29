@@ -55,12 +55,12 @@ jobs:
           const fs = require('node:fs');
           const vm = require('node:vm');
           const script = fs.readFileSync('script.js', 'utf8');
-          const aircraftMatch = script.match(/const aircraft=(\\[[\\s\\S]*?\\n\\]);/);
+          const aircraftMatch = script.match(/const aircraft=(\[[\s\S]*?\n\]);/);
           if (!aircraftMatch) throw new Error('Could not read aircraft catalogue from script.js');
           const aircraft = vm.runInNewContext(aircraftMatch[1]);
           if (aircraft.length !== 20) throw new Error('Expected 20 aircraft, found ' + aircraft.length);
           const bundle = fs.readFileSync('hangar-checklists.js', 'utf8');
-          const dataMatch = bundle.match(/window\\.hangarChecklistData\\s*=\\s*(\\{[\\s\\S]*\\})\\s*;?\\s*$/);
+          const dataMatch = bundle.match(/window\.hangarChecklistData\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
           if (!dataMatch) throw new Error('Could not read checklist data bundle');
           const data = vm.runInNewContext('(' + dataMatch[1] + ')');
           for (const [key, checklist] of Object.entries(data)) {
@@ -71,7 +71,7 @@ jobs:
               for (const group of phase.groups) if (!Array.isArray(group.items)) throw new Error('Checklist group has no items: ' + key);
             }
           }
-          if (typeof script.includes('function itemsFor(i,p)') !== 'boolean') throw new Error('Checklist fallback function missing');
+          if (!script.includes('function itemsFor(i,p)')) throw new Error('Checklist fallback function missing');
           console.log('Verified 20 aircraft, ' + Object.keys(data).length + ' detailed checklist records, and identical copied web assets.');
           NODE
 
