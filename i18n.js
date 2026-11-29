@@ -108,11 +108,25 @@
     if (originals.has(node) || /^[A-Za-z0-9]/.test(raw.trim())) originals.set(node, raw);
     const source = originals.get(node) ?? raw;
     if (toFa) {
-      const value = map[source.trim()];
-      if (value) node.nodeValue = source.replace(source.trim(), value);
+      const key = source.trim();
+      let value = map[key];
+      if (!value) {
+        value = key.replace(/^Question (\\d+) \\/ (\\d+)$/, "سؤال $1 / $2")
+          .replace(/^Score: (\\d+)$/, "امتیاز: $1")
+          .replace(/^Item (\\d+) of (\\d+)$/, "مورد $1 از $2")
+          .replace(/^(\\d+) flight\\(s\\) · /, "$1 پرواز · ");
+      }
+      if (value && value !== key) node.nodeValue = source.replace(key, value);
     } else {
       const current = node.nodeValue.trim();
-      const value = reverse[current];
+      let value = reverse[current];
+      if (!value) {
+        const q = current.match(/^سؤال (\\d+) \\/ (\\d+)$/);
+        const s = current.match(/^امتیاز: (\\d+)$/);
+        const item = current.match(/^مورد (\\d+) از (\\d+)$/);
+        const flights = current.match(/^(\\d+) پرواز · /);
+        value = q ? "Question "+q[1]+" / "+q[2] : s ? "Score: "+s[1] : item ? "Item "+item[1]+" of "+item[2] : flights ? current.replace(/^\\d+ پرواز · /, flights[1]+" flight(s) · ") : null;
+      }
       if (value) node.nodeValue = node.nodeValue.replace(current, value);
       else if (originals.has(node)) node.nodeValue = originals.get(node);
     }
