@@ -1,4 +1,4 @@
-const CACHE = "flight-deck-msfs-v53";
+const CACHE = "flight-deck-msfs-v54";
 const FILES = [
   "./",
   "./index.html",
