@@ -7,6 +7,7 @@ on:
       - "index.html"
       - "style.css"
       - "script.js"
+      - "i18n.js"
       - "hangar-checklists.js"
       - "progress-migration.js"
       - "manifest.webmanifest"
