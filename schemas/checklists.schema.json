@@ -6,39 +6,127 @@
   "patternProperties": {
     "^[0-9]+$": {
       "type": "object",
-      "required": ["id", "phases"],
+      "required": [
+        "id",
+        "phases"
+      ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "source": { "type": "string" },
-        "model": { "type": "string" },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
         "phases": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["id", "groups"],
+            "required": [
+              "id",
+              "groups"
+            ],
             "properties": {
-              "id": { "type": "string", "minLength": 1 },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
               "groups": {
                 "type": "array",
                 "items": {
                   "type": "object",
-                  "required": ["items"],
+                  "required": [
+                    "items"
+                  ],
                   "properties": {
                     "items": {
                       "type": "array",
                       "items": {
                         "type": "object",
-                        "required": ["id", "label", "action", "info", "verified", "verificationRequired"],
+                        "required": [
+                          "id",
+                          "label",
+                          "action",
+                          "info",
+                          "verificationRequired"
+                        ],
                         "properties": {
-                          "id": { "type": "string", "minLength": 1 },
-                          "label": { "type": "string", "minLength": 1 },
-                          "action": { "type": "string", "minLength": 1 },
-                          "info": { "type": "string", "minLength": 1 },
-                          "verified": { "type": "boolean" },
-                          "verificationRequired": { "type": "boolean" },
-                          "autoInfo": { "type": "boolean" }
-                        }
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "label": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "action": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "info": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "verified": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
+                          },
+                          "verificationRequired": {
+                            "type": "boolean"
+                          },
+                          "autoInfo": {
+                            "type": "boolean"
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "verificationRequired": {
+                                  "const": true
+                                }
+                              },
+                              "required": [
+                                "verificationRequired"
+                              ]
+                            },
+                            "then": {
+                              "required": [
+                                "verified"
+                              ],
+                              "properties": {
+                                "verified": {
+                                  "const": false
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "if": {
+                              "properties": {
+                                "verificationRequired": {
+                                  "const": false
+                                }
+                              },
+                              "required": [
+                                "verificationRequired"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "verified": {
+                                  "type": "null"
+                                }
+                              }
+                            }
+                          }
+                        ]
                       }
                     }
                   }
