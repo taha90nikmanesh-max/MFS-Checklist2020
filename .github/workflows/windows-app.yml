@@ -16,6 +16,8 @@ on:
       - "main.js"
       - "package.json"
       - "scripts/**"
+      - "modules/**"
+      - "data/**"
       - "schemas/**"
       - "tests/**"
       - ".github/workflows/windows-app.yml"
