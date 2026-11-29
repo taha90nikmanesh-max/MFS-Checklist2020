@@ -1,0 +1,356 @@
+{
+  "source": "Existing bundled offline airport coordinates in MFS-Checklist2020; identifiers retained as supplied by the project.",
+  "license": "Project data snapshot; verify against current airport sources before real-world use.",
+  "airports": [
+    {
+      "code": "IKA",
+      "icao": "OIIE",
+      "name": "Tehran Imam Khomeini",
+      "lat": 35.4161,
+      "lon": 51.1522
+    },
+    {
+      "code": "OIII",
+      "icao": "OIII",
+      "name": "Tehran Mehrabad",
+      "lat": 35.6892,
+      "lon": 51.3134
+    },
+    {
+      "code": "THR",
+      "icao": "OIII",
+      "name": "Tehran Mehrabad",
+      "lat": 35.6892,
+      "lon": 51.3134
+    },
+    {
+      "code": "MHD",
+      "icao": "OIMM",
+      "name": "Mashhad",
+      "lat": 36.2352,
+      "lon": 59.6409
+    },
+    {
+      "code": "OIMM",
+      "icao": "OIMM",
+      "name": "Mashhad",
+      "lat": 36.2352,
+      "lon": 59.6409
+    },
+    {
+      "code": "SYZ",
+      "icao": "OISS",
+      "name": "Shiraz",
+      "lat": 29.5392,
+      "lon": 52.5898
+    },
+    {
+      "code": "OISS",
+      "icao": "OISS",
+      "name": "Shiraz",
+      "lat": 29.5392,
+      "lon": 52.5898
+    },
+    {
+      "code": "TBZ",
+      "icao": "OITT",
+      "name": "Tabriz",
+      "lat": 38.1339,
+      "lon": 46.235
+    },
+    {
+      "code": "OITT",
+      "icao": "OITT",
+      "name": "Tabriz",
+      "lat": 38.1339,
+      "lon": 46.235
+    },
+    {
+      "code": "IFN",
+      "icao": "OIFM",
+      "name": "Isfahan",
+      "lat": 32.7508,
+      "lon": 51.8613
+    },
+    {
+      "code": "OIFM",
+      "icao": "OIFM",
+      "name": "Isfahan",
+      "lat": 32.7508,
+      "lon": 51.8613
+    },
+    {
+      "code": "AWZ",
+      "icao": "OIAW",
+      "name": "Ahvaz",
+      "lat": 31.3374,
+      "lon": 48.7619
+    },
+    {
+      "code": "OIAW",
+      "icao": "OIAW",
+      "name": "Ahvaz",
+      "lat": 31.3374,
+      "lon": 48.7619
+    },
+    {
+      "code": "BND",
+      "icao": "OIKB",
+      "name": "Bandar Abbas",
+      "lat": 27.2183,
+      "lon": 56.3778
+    },
+    {
+      "code": "OIKB",
+      "icao": "OIKB",
+      "name": "Bandar Abbas",
+      "lat": 27.2183,
+      "lon": 56.3778
+    },
+    {
+      "code": "KIH",
+      "icao": "OIBK",
+      "name": "Kish",
+      "lat": 26.5262,
+      "lon": 53.9802
+    },
+    {
+      "code": "OIBK",
+      "icao": "OIBK",
+      "name": "Kish",
+      "lat": 26.5262,
+      "lon": 53.9802
+    },
+    {
+      "code": "BUZ",
+      "icao": "OIBB",
+      "name": "Bushehr",
+      "lat": 28.9448,
+      "lon": 50.8346
+    },
+    {
+      "code": "OIBB",
+      "icao": "OIBB",
+      "name": "Bushehr",
+      "lat": 28.9448,
+      "lon": 50.8346
+    },
+    {
+      "code": "ZAH",
+      "icao": "OIZH",
+      "name": "Zahedan",
+      "lat": 29.4757,
+      "lon": 60.9062
+    },
+    {
+      "code": "OIZH",
+      "icao": "OIZH",
+      "name": "Zahedan",
+      "lat": 29.4757,
+      "lon": 60.9062
+    },
+    {
+      "code": "RAS",
+      "icao": "OIGG",
+      "name": "Rasht",
+      "lat": 37.3253,
+      "lon": 49.6058
+    },
+    {
+      "code": "OIGG",
+      "icao": "OIGG",
+      "name": "Rasht",
+      "lat": 37.3253,
+      "lon": 49.6058
+    },
+    {
+      "code": "SRY",
+      "icao": "OINZ",
+      "name": "Sari",
+      "lat": 36.6442,
+      "lon": 53.1888
+    },
+    {
+      "code": "OINZ",
+      "icao": "OINZ",
+      "name": "Sari",
+      "lat": 36.6442,
+      "lon": 53.1888
+    },
+    {
+      "code": "KER",
+      "icao": "OIKK",
+      "name": "Kerman",
+      "lat": 30.2744,
+      "lon": 56.9511
+    },
+    {
+      "code": "OIKK",
+      "icao": "OIKK",
+      "name": "Kerman",
+      "lat": 30.2744,
+      "lon": 56.9511
+    },
+    {
+      "code": "DXB",
+      "icao": "OMDB",
+      "name": "Dubai",
+      "lat": 25.2532,
+      "lon": 55.3657
+    },
+    {
+      "code": "OMDB",
+      "icao": "OMDB",
+      "name": "Dubai",
+      "lat": 25.2532,
+      "lon": 55.3657
+    },
+    {
+      "code": "DOH",
+      "icao": "OTHH",
+      "name": "Doha",
+      "lat": 25.2731,
+      "lon": 51.6081
+    },
+    {
+      "code": "OTHH",
+      "icao": "OTHH",
+      "name": "Doha",
+      "lat": 25.2731,
+      "lon": 51.6081
+    },
+    {
+      "code": "AUH",
+      "icao": "OMAA",
+      "name": "Abu Dhabi",
+      "lat": 24.433,
+      "lon": 54.6511
+    },
+    {
+      "code": "OMAA",
+      "icao": "OMAA",
+      "name": "Abu Dhabi",
+      "lat": 24.433,
+      "lon": 54.6511
+    },
+    {
+      "code": "IST",
+      "icao": "LTFM",
+      "name": "Istanbul",
+      "lat": 41.2753,
+      "lon": 28.7519
+    },
+    {
+      "code": "LTFM",
+      "icao": "LTFM",
+      "name": "Istanbul",
+      "lat": 41.2753,
+      "lon": 28.7519
+    },
+    {
+      "code": "SAW",
+      "icao": "LTFJ",
+      "name": "Istanbul Sabiha",
+      "lat": 40.8986,
+      "lon": 29.3092
+    },
+    {
+      "code": "LHR",
+      "icao": "EGLL",
+      "name": "London Heathrow",
+      "lat": 51.47,
+      "lon": -0.4543
+    },
+    {
+      "code": "EGLL",
+      "icao": "EGLL",
+      "name": "London Heathrow",
+      "lat": 51.47,
+      "lon": -0.4543
+    },
+    {
+      "code": "CDG",
+      "icao": "LFPG",
+      "name": "Paris CDG",
+      "lat": 49.0097,
+      "lon": 2.5479
+    },
+    {
+      "code": "LFPG",
+      "icao": "LFPG",
+      "name": "Paris CDG",
+      "lat": 49.0097,
+      "lon": 2.5479
+    },
+    {
+      "code": "FRA",
+      "icao": "EDDF",
+      "name": "Frankfurt",
+      "lat": 50.0379,
+      "lon": 8.5622
+    },
+    {
+      "code": "EDDF",
+      "icao": "EDDF",
+      "name": "Frankfurt",
+      "lat": 50.0379,
+      "lon": 8.5622
+    },
+    {
+      "code": "JFK",
+      "icao": "KJFK",
+      "name": "New York JFK",
+      "lat": 40.6413,
+      "lon": -73.7781
+    },
+    {
+      "code": "KJFK",
+      "icao": "KJFK",
+      "name": "New York JFK",
+      "lat": 40.6413,
+      "lon": -73.7781
+    },
+    {
+      "code": "LAX",
+      "icao": "KLAX",
+      "name": "Los Angeles",
+      "lat": 33.9416,
+      "lon": -118.4085
+    },
+    {
+      "code": "KLAX",
+      "icao": "KLAX",
+      "name": "Los Angeles",
+      "lat": 33.9416,
+      "lon": -118.4085
+    },
+    {
+      "code": "AMS",
+      "icao": "EHAM",
+      "name": "Amsterdam",
+      "lat": 52.3105,
+      "lon": 4.7683
+    },
+    {
+      "code": "EHAM",
+      "icao": "EHAM",
+      "name": "Amsterdam",
+      "lat": 52.3105,
+      "lon": 4.7683
+    },
+    {
+      "code": "HND",
+      "icao": "RJTT",
+      "name": "Tokyo Haneda",
+      "lat": 35.5494,
+      "lon": 139.7798
+    },
+    {
+      "code": "RJTT",
+      "icao": "RJTT",
+      "name": "Tokyo Haneda",
+      "lat": 35.5494,
+      "lon": 139.7798
+    }
+  ]
+}

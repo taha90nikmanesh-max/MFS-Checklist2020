@@ -8,11 +8,41 @@ on:
       - 'index.html'
       - 'style.css'
       - 'script.js'
+      - 'i18n.js'
       - 'hangar-checklists.js'
+      - 'progress-migration.js'
+      - 'scripts/**'
+      - 'modules/**'
+      - 'data/**'
+      - 'schemas/**'
+      - 'tests/**'
       - 'icon.svg'
       - 'manifest.webmanifest'
       - 'sw.js'
       - 'package.json'
+      - 'package-lock.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/android-app.yml'
+
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'style.css'
+      - 'script.js'
+      - 'i18n.js'
+      - 'hangar-checklists.js'
+      - 'progress-migration.js'
+      - 'scripts/**'
+      - 'modules/**'
+      - 'data/**'
+      - 'schemas/**'
+      - 'tests/**'
+      - 'icon.svg'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'package.json'
+      - 'package-lock.json'
       - 'capacitor.config.json'
       - '.github/workflows/android-app.yml'
 
@@ -40,22 +70,17 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Prepare web assets
-        run: |
-          mkdir -p www
-          cp index.html style.css script.js hangar-checklists.js icon.svg manifest.webmanifest sw.js www/
-
       - name: Add Android platform
         run: npx cap add android
 
-      - name: Sync Android project
-        run: npx cap sync android
+      - name: Prepare and sync complete offline web app
+        run: npm run android:prepare
 
       - name: Build debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

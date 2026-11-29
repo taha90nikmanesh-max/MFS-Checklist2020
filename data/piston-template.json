@@ -1,0 +1,48 @@
+{
+  "title": "Piston aircraft template",
+  "note": "Template only. Model-specific mixture, propeller, RPM, oil, temperature, pressure and V-speed values are intentionally left blank until sourced.",
+  "items": [
+    [
+      "Preflight",
+      "Fuel / oil / controls",
+      "Check the simulator's aircraft-specific checklist.",
+      "needsSource:true"
+    ],
+    [
+      "Engine start",
+      "Mixture / throttle / propeller",
+      "Use the aircraft-specific start procedure; no generic numeric setting is supplied here.",
+      "needsSource:true"
+    ],
+    [
+      "Run-up",
+      "Engine indications",
+      "Verify the modeled engine indications against the aircraft-specific checklist.",
+      "needsSource:true"
+    ],
+    [
+      "Takeoff",
+      "V-speeds / configuration",
+      "Use the aircraft-specific published or in-game reference; values are not supplied by this template.",
+      "needsSource:true"
+    ],
+    [
+      "Cruise",
+      "Power / engine monitoring",
+      "Monitor the modeled engine instruments using aircraft-specific limits.",
+      "needsSource:true"
+    ],
+    [
+      "Approach",
+      "Configuration / speed",
+      "Use the aircraft-specific approach reference; no generic numeric speed is supplied.",
+      "needsSource:true"
+    ],
+    [
+      "Shutdown",
+      "Mixture / propeller / electrical",
+      "Use the aircraft-specific shutdown flow from the simulator checklist.",
+      "needsSource:true"
+    ]
+  ]
+}

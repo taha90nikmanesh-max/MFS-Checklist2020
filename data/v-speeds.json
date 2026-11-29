@@ -1,0 +1,185 @@
+{
+  "source": "No model-specific V-speed source has been verified in this project stage. Values are intentionally blank.",
+  "items": [
+    {
+      "name": "Airbus A320neo",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Aviat Pitts Special S2S",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Boeing 747-8 Intercontinental",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "CubCrafters XCub",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Daher TBM 930",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Diamond DA40 NG",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Diamond DA62",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Extra 330LT",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Flight Design CTSL",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "ICON A5",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "JMB VL-3",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Robin CAP 10",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Robin DR400/100 Cadet",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Beechcraft Bonanza G36",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Beechcraft King Air 350i",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Cessna 152",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Cessna 172 Skyhawk (G1000)",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Cessna 208B Grand Caravan EX",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Cessna Citation CJ4",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    },
+    {
+      "name": "Zlin Savage Cub",
+      "v1": null,
+      "vr": null,
+      "v2": null,
+      "source": null,
+      "needsSource": true,
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "source": "FAA Safety Briefing ABC/ABCDEFG emergency-approach framework; adapted as simulator training structure, not aircraft-specific operating data.",
+  "sourceUrl": "https://www.faa.gov/sites/faa.gov/files/MarApr2023.pdf",
+  "note": "Model-specific emergency actions must come from the aircraft's in-game checklist/POH. This panel deliberately contains no model-specific switch settings or performance numbers.",
+  "items": [
+    [
+      "A",
+      "Airspeed",
+      "Maintain aircraft control and use the model-specific target/reference when available.",
+      "کنترل هواپیما را حفظ کن و در صورت وجود، مرجع اختصاصی همان مدل را دنبال کن."
+    ],
+    [
+      "B",
+      "Best field / landing option",
+      "Identify the most suitable simulator landing option and consider wind, terrain and runway/field conditions.",
+      "مناسب‌ترین گزینه فرود در شبیه‌ساز را با توجه به باد، زمین و شرایط باند/محل بررسی کن."
+    ],
+    [
+      "C",
+      "Cockpit checks",
+      "Use the aircraft-specific in-game emergency checklist when time and workload permit.",
+      "در صورت امکان و با توجه به بار کاری، چک‌لیست اضطراری همان هواپیما را از داخل شبیه‌ساز اجرا کن."
+    ],
+    [
+      "D",
+      "Declare / communicate",
+      "Use the simulator's modeled communication workflow when applicable.",
+      "در صورت شبیه‌سازی، روند ارتباط اضطراری برنامه را بررسی و اجرا کن."
+    ],
+    [
+      "E",
+      "Exit preparation",
+      "Prepare the simulated occupants and review the aircraft-specific exit/evacuation guidance.",
+      "سرنشینان شبیه‌سازی‌شده را آماده کن و راهنمای خروج/تخلیه همان هواپیما را مرور کن."
+    ],
+    [
+      "F",
+      "Fire prevention",
+      "Use only the aircraft-specific emergency checklist for fire/fuel/electrical actions.",
+      "برای اقدامات مربوط به آتش، سوخت یا برق فقط به چک‌لیست اختصاصی همان هواپیما تکیه کن."
+    ],
+    [
+      "G",
+      "Ground plan",
+      "Review the simulator landing/evacuation outcome and keep the aircraft under control until the sequence is complete.",
+      "سناریوی فرود/تخلیه شبیه‌ساز را مرور کن و تا پایان توالی، کنترل هواپیما را حفظ کن."
+    ]
+  ]
+}
