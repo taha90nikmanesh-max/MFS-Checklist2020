@@ -308,9 +308,15 @@ function updatePilotLevel(hours){const levels=[{hours:0,name:"دانشجوی پ�
 function drawFlightRatings(history,totalHours){
 const stars=totalHours>=500?5:totalHours>=100?4:totalHours>=50?3:totalHours>=10?2:totalHours>0?1:0;
 document.querySelector("#ratingStars").textContent="★".repeat(stars)+"☆".repeat(5-stars);
-document.querySelector("#ratingLabel").textContent=stars===5?"استاد شبیه‌ساز":stars===4?"باتجربه":stars===3?"پlet offlineAirports = {"IKA":[35.4161,51.1522,"Tehran Imam Khomeini"],"OIIE":[35.4161,51.1522,"Tehran Imam Khomeini"],"OIII":[35.6892,51.3134,"Tehran Mehrabad"],"THR":[35.6892,51.3134,"Tehran Mehrabad"],"MHD":[36.2352,59.6409,"Mashhad"],"OIMM":[36.2352,59.6409,"Mashhad"],"SYZ":[29.5392,52.5898,"Shiraz"],"OISS":[29.5392,52.5898,"Shiraz"],"TBZ":[38.1339,46.235,"Tabriz"],"OITT":[38.1339,46.235,"Tabriz"],"IFN":[32.7508,51.8613,"Isfahan"],"OIFM":[32.7508,51.8613,"Isfahan"],"AWZ":[31.3374,48.7619,"Ahvaz"],"OIAW":[31.3374,48.7619,"Ahvaz"],"BND":[27.2183,56.3778,"Bandar Abbas"],"OIKB":[27.2183,56.3778,"Bandar Abbas"],"KIH":[26.5262,53.9802,"Kish"],"OIBK":[26.5262,53.9802,"Kish"],"BUZ":[28.9448,50.8346,"Bushehr"],"OIBB":[28.9448,50.8346,"Bushehr"],"ZAH":[29.4757,60.9062,"Zahedan"],"OIZH":[29.4757,60.9062,"Zahedan"],"RAS":[37.3253,49.6058,"Rasht"],"OIGG":[37.3253,49.6058,"Rasht"],"SRY":[36.6442,53.1888,"Sari"],"OINZ":[36.6442,53.1888,"Sari"],"KER":[30.2744,56.9511,"Kerman"],"OIKK":[30.2744,56.9511,"Kerman"],"DXB":[25.2532,55.3657,"Dubai"],"OMDB":[25.2532,55.3657,"Dubai"],"DOH":[25.2731,51.6081,"Doha"],"OTHH":[25.2731,51.6081,"Doha"],"AUH":[24.433,54.6511,"Abu Dhabi"],"OMAA":[24.433,54.6511,"Abu Dhabi"],"IST":[41.2753,28.7519,"Istanbul"],"LTFM":[41.2753,28.7519,"Istanbul"],"SAW":[40.8986,29.3092,"Istanbul Sabiha"],"LTFJ":[40.8986,29.3092,"Istanbul Sabiha"],"LHR":[51.47,-0.4543,"London Heathrow"],"EGLL":[51.47,-0.4543,"London Heathrow"],"CDG":[49.0097,2.5479,"Paris CDG"],"LFPG":[49.0097,2.5479,"Paris CDG"],"FRA":[50.0379,8.5622,"Frankfurt"],"EDDF":[50.0379,8.5622,"Frankfurt"],"JFK":[40.6413,-73.7781,"New York JFK"],"KJFK":[40.6413,-73.7781,"New York JFK"],"LAX":[33.9416,-118.4085,"Los Angeles"],"KLAX":[33.9416,-118.4085,"Los Angeles"],"AMS":[52.3105,4.7683,"Amsterdam"],"EHAM":[52.3105,4.7683,"Amsterdam"],"HND":[35.5494,139.7798,"Tokyo Haneda"],"RJTT":[35.5494,139.7798,"Tokyo Haneda"]};
-const offlineAirportDatasetPromise = Promise.resolve();
-ngBadges");host.innerHTML="";
+document.querySelector("#ratingLabel").textContent=stars===5?"استاد شبیه‌ساز":stars===4?"باتجربه":stars===3?"پیشرفته":stars===2?"در حال پیشرفت":stars===1?"تازه‌کار":"شروع مسیر";
+const badges=[
+{label:"اولین پرواز",ok:history.length>=1,detail:"ثبت حداقل یک پرواز"},
+{label:"اپراتور منظم",ok:history.length>=5,detail:"ثبت ۵ پرواز"},
+{label:"ناوگان متنوع",ok:new Set(history.map(f=>f.aircraft)).size>=5,detail:"پرواز با ۵ نوع هواپیما"},
+{label:"پرواز دوربرد",ok:history.some(f=>Number(f.km)>=3000),detail:"ثبت مسیر بیش از ۳۰۰۰ کیلومتر"},
+{label:"پرواز جت",ok:history.some(f=>/A320|747|Citation|CJ4/i.test(f.aircraft||"")),detail:"ثبت پرواز با جت"}
+];
+const host=document.querySelector("#ratingBadges");host.innerHTML="";
 badges.forEach(b=>{const item=document.createElement("div");item.className="rating-badge"+(b.ok?" earned":"");const mark=document.createElement("strong");mark.textContent=b.ok?"✓":"·";const label=document.createElement("b");label.textContent=b.label;const detail=document.createElement("small");detail.textContent=b.detail;item.append(mark,label,detail);host.append(item)});
 }
 function updateUtcClock(){const now=new Date();document.querySelector("#utcClock").textContent=now.toISOString().slice(11,19);document.querySelector("#utcDate").textContent=now.toISOString().slice(0,10)+" UTC"}
@@ -318,20 +324,8 @@ updateUtcClock();setInterval(updateUtcClock,1000);
 function drawFlightHistory(){const history=getFlightHistory();flightHistoryHost.innerHTML="";const totalHours=history.reduce((sum,f)=>sum+(Number(f.hours)||estimateFlightHours(f.km,f.aircraft)),0);totalAirTime.textContent=formatFlightTime(totalHours);flightCount.textContent=String(history.length);updatePilotLevel(totalHours);drawFlightRatings(history,totalHours);if(!history.length){flightHistoryHost.textContent="هنوز پروازی ثبت نکرده‌ای.";return}const title=document.createElement("h3");title.textContent="سابقه پروازها";flightHistoryHost.append(title);history.slice().reverse().forEach((f,idx)=>{const row=document.createElement("div");row.className="flight-record";const main=document.createElement("div");const route=document.createElement("strong");route.textContent=f.origin+" → "+f.destination;const meta=document.createElement("small");const flightMeta=[f.airline,f.flightNumber].filter(Boolean).join(" · ");meta.textContent=[f.aircraft,flightMeta,new Date(f.date).toLocaleString()].filter(Boolean).join(" · ");main.append(route,meta);const dist=document.createElement("b");dist.textContent=formatJournalDistance(f)+" · "+formatFlightTime(Number(f.hours)||estimateFlightHours(f.km,f.aircraft));const del=document.createElement("button");del.type="button";del.textContent="حذف";del.onclick=()=>{const arr=getFlightHistory();arr.splice(arr.length-1-idx,1);localStorage.setItem(flightStoreKey,JSON.stringify(arr));drawFlightHistory()};row.append(main,dist,del);flightHistoryHost.append(row)})}
 drawFlightHistory();
 // Flight-journal aircraft selection is independent of the checklist selection.
-let offlineAirports = {};
-const offlineAirportDatasetPromise = fetch("./data/airports.json")
-  .then(response => {
-    if (!response.ok) throw new Error("Offline airport dataset unavailable");
-    return response.json();
-  })
-  .then(dataset => {
-    for (const airport of dataset.airports || []) {
-      const entry = [Number(airport.lat), Number(airport.lon), airport.name];
-      if (airport.code) offlineAirports[String(airport.code).toUpperCase()] = entry;
-      if (airport.icao) offlineAirports[String(airport.icao).toUpperCase()] = entry;
-    }
-  })
-  .catch(() => {});
+let offlineAirports = {"IKA":[35.4161,51.1522,"Tehran Imam Khomeini"],"OIIE":[35.4161,51.1522,"Tehran Imam Khomeini"],"OIII":[35.6892,51.3134,"Tehran Mehrabad"],"THR":[35.6892,51.3134,"Tehran Mehrabad"],"MHD":[36.2352,59.6409,"Mashhad"],"OIMM":[36.2352,59.6409,"Mashhad"],"SYZ":[29.5392,52.5898,"Shiraz"],"OISS":[29.5392,52.5898,"Shiraz"],"TBZ":[38.1339,46.235,"Tabriz"],"OITT":[38.1339,46.235,"Tabriz"],"IFN":[32.7508,51.8613,"Isfahan"],"OIFM":[32.7508,51.8613,"Isfahan"],"AWZ":[31.3374,48.7619,"Ahvaz"],"OIAW":[31.3374,48.7619,"Ahvaz"],"BND":[27.2183,56.3778,"Bandar Abbas"],"OIKB":[27.2183,56.3778,"Bandar Abbas"],"KIH":[26.5262,53.9802,"Kish"],"OIBK":[26.5262,53.9802,"Kish"],"BUZ":[28.9448,50.8346,"Bushehr"],"OIBB":[28.9448,50.8346,"Bushehr"],"ZAH":[29.4757,60.9062,"Zahedan"],"OIZH":[29.4757,60.9062,"Zahedan"],"RAS":[37.3253,49.6058,"Rasht"],"OIGG":[37.3253,49.6058,"Rasht"],"SRY":[36.6442,53.1888,"Sari"],"OINZ":[36.6442,53.1888,"Sari"],"KER":[30.2744,56.9511,"Kerman"],"OIKK":[30.2744,56.9511,"Kerman"],"DXB":[25.2532,55.3657,"Dubai"],"OMDB":[25.2532,55.3657,"Dubai"],"DOH":[25.2731,51.6081,"Doha"],"OTHH":[25.2731,51.6081,"Doha"],"AUH":[24.433,54.6511,"Abu Dhabi"],"OMAA":[24.433,54.6511,"Abu Dhabi"],"IST":[41.2753,28.7519,"Istanbul"],"LTFM":[41.2753,28.7519,"Istanbul"],"SAW":[40.8986,29.3092,"Istanbul Sabiha"],"LTFJ":[40.8986,29.3092,"Istanbul Sabiha"],"LHR":[51.47,-0.4543,"London Heathrow"],"EGLL":[51.47,-0.4543,"London Heathrow"],"CDG":[49.0097,2.5479,"Paris CDG"],"LFPG":[49.0097,2.5479,"Paris CDG"],"FRA":[50.0379,8.5622,"Frankfurt"],"EDDF":[50.0379,8.5622,"Frankfurt"],"JFK":[40.6413,-73.7781,"New York JFK"],"KJFK":[40.6413,-73.7781,"New York JFK"],"LAX":[33.9416,-118.4085,"Los Angeles"],"KLAX":[33.9416,-118.4085,"Los Angeles"],"AMS":[52.3105,4.7683,"Amsterdam"],"EHAM":[52.3105,4.7683,"Amsterdam"],"HND":[35.5494,139.7798,"Tokyo Haneda"],"RJTT":[35.5494,139.7798,"Tokyo Haneda"]};
+const offlineAirportDatasetPromise = Promise.resolve();
 let airportCsvPromise=null;
 
 async function findAirport(value){
