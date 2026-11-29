@@ -33,3 +33,14 @@ The repository also includes a web app manifest and offline service worker. Afte
 - Checklist content is for Microsoft Flight Simulator only, not real-world aircraft operation.
 - Completion ticks are saved locally in the browser/app profile.
 - The app is not affiliated with Microsoft or the aircraft manufacturers.
+
+## Licensing and attribution
+
+The application code is proprietary unless a file states otherwise. Some
+checklist material is adapted from HANGAR01 and is marked CC BY-NC 4.0
+(Attribution-NonCommercial 4.0 International). It may be used only
+non-commercially with attribution. **Do not sell, monetize, or commercially
+distribute a build containing that adapted material.** Before any commercial
+use, replace the HANGAR01-derived content with material for which the project
+has appropriate commercial rights. Other dataset sources and their recorded
+license status are listed in [NOTICE.md](NOTICE.md). See [LICENSE](LICENSE).
