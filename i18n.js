@@ -128,6 +128,10 @@
   }
 
   const observer = new MutationObserver(mutations => {
+    if (mutations.some(m => m.type === "attributes" && m.attributeName === "lang")) {
+      apply();
+      return;
+    }
     if (document.documentElement.lang === "fa" || document.documentElement.lang === "en") {
       for (const m of mutations) {
         m.addedNodes.forEach(node => {
@@ -144,6 +148,6 @@
   });
 
   window.FDGlobalI18n = {apply, map};
-  observer.observe(document.body, {childList:true,subtree:true,characterData:true});
+  observer.observe(document.documentElement, {childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["lang"]});
   apply();
 })();
