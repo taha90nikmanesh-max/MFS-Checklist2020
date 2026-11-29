@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { hasOperationalNumericValue } = require("./verification-rule");
 
 const sourcePath = path.join(__dirname, "..", "hangar-checklists.js");
 const source = fs.readFileSync(sourcePath, "utf8");
@@ -10,6 +11,7 @@ const errors = [];
 const ids = new Set();
 const expectedAircraft = Array.from({ length: 20 }, (_, index) => String(index));
 const documentedGenericFallback = new Set(["12"]);
+const verificationAircraft = new Set(["1", "3", "7", "8", "11", "19"]);
 
 for (const index of expectedAircraft) {
   if (!Object.prototype.hasOwnProperty.call(data, index) && !documentedGenericFallback.has(index)) {
@@ -32,13 +34,17 @@ for (const [aircraftIndex, aircraft] of Object.entries(data)) {
         if (!String(item.label || "").trim()) errors.push("Missing label: " + location);
         if (!String(item.action || "").trim()) errors.push("Missing action: " + location);
         if (!String(item.info || "").trim()) errors.push("Empty info: " + location);
-        if (typeof item.verified !== "boolean") errors.push("Missing boolean verified flag: " + location);
-        if (typeof item.verificationRequired !== "boolean") errors.push("Missing boolean verificationRequired flag: " + location);
-        if ([1, 3, 7, 8, 11, 19].includes(Number(aircraftIndex)) &&
-            /\d/.test([item.label, item.action, item.info].join(" ")) &&
-            item.verified !== false) {
-          errors.push("Numeric simulator value must remain unverified: " + location);
+
+        const shouldRequireVerification = verificationAircraft.has(aircraftIndex) && hasOperationalNumericValue(item);
+        if (item.verificationRequired !== shouldRequireVerification) {
+          errors.push("Incorrect verificationRequired flag (expected " + shouldRequireVerification + "): " + location);
         }
+        if (shouldRequireVerification) {
+          if (item.verified !== false) errors.push("Required numeric value must remain verified:false: " + location);
+        } else if (item.verified !== undefined && item.verified !== null) {
+          errors.push("verified must be absent or null when verification is not required: " + location);
+        }
+        if (item.verified === true) errors.push("verified:true is not permitted in this dataset: " + location);
       }
     }
   }
@@ -47,5 +53,5 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log("Checklist validation passed: " + ids.size + " unique items across " + Object.keys(data).length + " aircraft datasets.");
+  console.log("Checklist validation passed: " + ids.size + " unique items; operational numeric verification flags are consistent across " + Object.keys(data).length + " aircraft datasets.");
 }
