@@ -71,8 +71,11 @@ jobs:
               for (const group of phase.groups) if (!Array.isArray(group.items)) throw new Error('Checklist group has no items: ' + key);
             }
           }
+          const a320Count = data['0'].phases.reduce((sum, phase) =>
+            sum + phase.groups.reduce((phaseSum, group) => phaseSum + group.items.length, 0), 0);
+          if (a320Count !== 168) throw new Error('A320neo must contain exactly 168 items; found ' + a320Count);
           if (!script.includes('function itemsFor(i,p)')) throw new Error('Checklist fallback function missing');
-          console.log('Verified 20 aircraft, ' + Object.keys(data).length + ' detailed checklist records, and identical copied web assets.');
+          console.log('Verified 20 aircraft, ' + Object.keys(data).length + ' detailed checklist records, A320neo=' + a320Count + ', and identical copied web assets.');
           NODE
 
       - name: Add Android platform
@@ -80,6 +83,25 @@ jobs:
 
       - name: Sync Android project
         run: npx cap sync android
+
+      - name: Set Android app version from package.json
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const pkg = require('./package.json');
+          const [major, minor, patch] = pkg.version.split('.').map(Number);
+          if (![major, minor, patch].every(Number.isInteger)) throw new Error('Invalid package version: ' + pkg.version);
+          const versionCode = major * 10000 + minor * 100 + patch;
+          const gradlePath = 'android/app/build.gradle';
+          let gradle = fs.readFileSync(gradlePath, 'utf8');
+          if (!/versionCode\\s+\\d+/.test(gradle) || !/versionName\\s+["'][^"']+["']/.test(gradle)) {
+            throw new Error('Could not find Android versionCode/versionName in ' + gradlePath);
+          }
+          gradle = gradle.replace(/versionCode\\s+\\d+/, 'versionCode ' + versionCode);
+          gradle = gradle.replace(/versionName\\s+["'][^"']+["']/, 'versionName "' + pkg.version + '"');
+          fs.writeFileSync(gradlePath, gradle);
+          console.log('Android versionName=' + pkg.version + ', versionCode=' + versionCode);
+          NODE
 
       - name: Build debug APK
         run: |
