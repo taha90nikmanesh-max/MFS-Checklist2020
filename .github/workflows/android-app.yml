@@ -3,7 +3,7 @@ name: Build Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, cleanup]
     paths:
       - 'index.html'
       - 'style.css'
@@ -11,6 +11,7 @@ on:
       - 'i18n.js'
       - 'hangar-checklists.js'
       - 'progress-migration.js'
+      - 'cockpit-locations.js'
       - 'scripts/**'
       - 'modules/**'
       - 'data/**'
@@ -33,6 +34,7 @@ on:
       - 'i18n.js'
       - 'hangar-checklists.js'
       - 'progress-migration.js'
+      - 'cockpit-locations.js'
       - 'scripts/**'
       - 'modules/**'
       - 'data/**'
@@ -69,6 +71,9 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Inject cockpit location helper
+        run: node scripts/inject-cockpit-locations.mjs
 
       - name: Add Android platform
         run: npx cap add android
